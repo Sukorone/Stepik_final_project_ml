@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  pix2pix-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pix2pix-streamlit
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./checkpoints:/app/checkpoints
+      - ./datasets:/app/datasets
+      - ./results:/app/results
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 4G
+        reservations:
+          cpus: '1'
+          memory: 2G
+
